@@ -2,6 +2,7 @@ package main
 
 import (
 	"database/sql"
+	"fmt"
 	"log"
 	"rest-api-events/internal/database"
 	"rest-api-events/internal/env"
@@ -18,6 +19,8 @@ type application struct {
 
 func main() {
 	dbUrl := env.GetEnvString("DB_URL", "root:@tcp(localhost:3306)/rest_api_events")
+
+	fmt.Println(dbUrl)
 
 	db, err := sql.Open("mysql", dbUrl)
 
